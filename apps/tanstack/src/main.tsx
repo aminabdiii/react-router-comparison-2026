@@ -10,6 +10,7 @@ import "@comparison/dashboard/styles.css";
 
 const router = createRouter({
   routeTree,
+  basepath: import.meta.env.BASE_URL,
   parseSearch: (raw) => Object.fromEntries(new URLSearchParams(raw)),
   stringifySearch: (search) => {
     const params = new URLSearchParams();

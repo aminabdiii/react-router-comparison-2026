@@ -80,8 +80,11 @@ export const products: Product[] = productFixtures.map(
 
 const pageSize = 4;
 
-export function listProducts(search: ProductSearch): ProductPage {
-  const matches = products
+export function listProducts(
+  search: ProductSearch,
+  catalog: Product[] = products,
+): ProductPage {
+  const matches = catalog
     .filter(
       (p) =>
         p.name.toLowerCase().includes(search.q.toLowerCase()) &&

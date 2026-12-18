@@ -10,9 +10,10 @@
     "check": "npm run check --workspace react-router-dashboard && npm run check --workspace tanstack-router-dashboard",
     "build": "npm run build --workspace react-router-dashboard && npm run build --workspace tanstack-router-dashboard",
     "lint": "eslint apps packages tests",
-    "format": "prettier --write apps packages tests playwright.config.ts eslint.config.js tsconfig.base.json",
+    "format": "prettier --write apps packages tests playwright.config.ts eslint.config.js tsconfig.base.json pages scripts",
     "test": "playwright test",
-    "format:check": "prettier --check apps packages tests playwright.config.ts eslint.config.js tsconfig.base.json"
+    "format:check": "prettier --check apps packages tests playwright.config.ts eslint.config.js tsconfig.base.json pages scripts",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9",

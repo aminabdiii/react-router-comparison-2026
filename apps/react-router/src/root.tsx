@@ -44,6 +44,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           name="viewport"
           content="width=device-width, initial-scale=1"
         />
+        {import.meta.env.VITE_STATIC_DEMO === "true" && (
+          <script src={`${import.meta.env.BASE_URL}restore-path.js`} />
+        )}
         <Meta />
         <Links />
       </head>

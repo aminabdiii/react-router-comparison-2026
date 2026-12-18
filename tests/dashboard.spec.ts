@@ -4,7 +4,13 @@ for (const [router, port] of [
   ["react-router", 4173],
   ["tanstack", 4174],
 ] as const) {
-  const base = "http://localhost:" + port;
+  const pagesUrl = process.env.PAGES_URL?.replace(/\/$/, "");
+  const base = pagesUrl
+    ? `${pagesUrl}/${router}`
+    : `http://localhost:${port}`;
+  const apiPath = `${new URL(base).pathname.replace(/\/$/, "")}/api/products`;
+  const listPath = pagesUrl ? `${apiPath}.json?` : `${apiPath}?`;
+  const detailPath = `${apiPath}/1${pagesUrl ? ".json" : ""}`;
   test(
     router + " · URL, history, refresh and detail",
     async ({ page }) => {
@@ -80,13 +86,11 @@ for (const [router, port] of [
     await expect(page.getByText("Atlas Keyboard")).toBeVisible();
     const link = page.getByRole("link", { name: "View" }).first();
     const response = page.waitForResponse((resp) =>
-      resp.url().endsWith("/api/products/1"),
+      resp.url().endsWith(detailPath),
     );
     await link.hover();
     await expect
-      .poll(
-        () => requests.filter((r) => r === "/api/products/1").length,
-      )
+      .poll(() => requests.filter((r) => r === detailPath).length)
       .toBe(1);
     await response;
     const beforeClick = [...requests];
@@ -96,12 +100,10 @@ for (const [router, port] of [
     ).toBeVisible();
     await page.goBack();
     await expect(page.getByText("Atlas Keyboard")).toBeVisible();
-    expect(
-      requests.filter((r) => r === "/api/products/1"),
-    ).toHaveLength(1);
-    expect(
-      requests.filter((r) => r.startsWith("/api/products?")),
-    ).toHaveLength(1);
+    expect(requests.filter((r) => r === detailPath)).toHaveLength(1);
+    expect(requests.filter((r) => r.startsWith(listPath))).toHaveLength(
+      1,
+    );
     await testInfo.attach("requests", {
       body: JSON.stringify(
         { beforeClick, afterBack: requests },

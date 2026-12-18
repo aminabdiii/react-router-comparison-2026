@@ -11,16 +11,19 @@ export default defineConfig({
     headless: true,
     viewport: { width: 1100, height: 820 },
   },
-  webServer: [
-    {
-      command: "npm run preview --workspace react-router-dashboard",
-      url: "http://localhost:4173",
-      reuseExistingServer: false,
-    },
-    {
-      command: "npm run preview --workspace tanstack-router-dashboard",
-      url: "http://localhost:4174",
-      reuseExistingServer: false,
-    },
-  ],
+  webServer: process.env.PAGES_URL
+    ? undefined
+    : [
+        {
+          command: "npm run preview --workspace react-router-dashboard",
+          url: "http://localhost:4173",
+          reuseExistingServer: false,
+        },
+        {
+          command:
+            "npm run preview --workspace tanstack-router-dashboard",
+          url: "http://localhost:4174",
+          reuseExistingServer: false,
+        },
+      ],
 });

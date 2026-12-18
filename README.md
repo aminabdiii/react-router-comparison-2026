@@ -6,6 +6,12 @@ The interesting part of this comparison is how each router connects navigation, 
 
 [Read the comparison](docs/comparison.md) · [View the five-slide LinkedIn carousel](docs/carousel.pdf)
 
+## Live demos
+
+[Open both dashboards](https://aminabdiii.github.io/react-router-comparison-2026/) · [React Router](https://aminabdiii.github.io/react-router-comparison-2026/react-router/) · [TanStack Router](https://aminabdiii.github.io/react-router-comparison-2026/tanstack/)
+
+GitHub Pages serves static JSON fixtures. Both apps use the same search and filtering function, routing code, and Query settings. The published network experiment used the local fixture API and can be reproduced with the instructions below.
+
 ## Run locally
 
 Requirements: Node.js 24 and npm 11.
@@ -75,6 +81,12 @@ bash tests/rename-probe.sh
 ```
 
 Local test screenshots and compiler logs are written to the ignored `evidence/` directory.
+
+For the static demo build, run `npm run build:pages`. GitHub Actions publishes the output in `dist/pages`. To run the same browser scenarios against the published dashboards:
+
+```bash
+PAGES_URL=https://aminabdiii.github.io/react-router-comparison-2026 npm test
+```
 
 ## Results and scope
 

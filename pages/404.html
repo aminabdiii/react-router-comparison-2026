@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>React Router comparison</title>
+    <script>
+      const siteBase = "/react-router-comparison-2026/";
+      const app = ["react-router", "tanstack"].find((name) =>
+        window.location.pathname.startsWith(`${siteBase}${name}/`),
+      );
+      if (app) {
+        const route =
+          window.location.pathname +
+          window.location.search +
+          window.location.hash;
+        window.location.replace(
+          `${siteBase}${app}/?__route=${encodeURIComponent(route)}`,
+        );
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <a href="/react-router-comparison-2026/">Back to the comparison</a>
+  </body>
+</html>
