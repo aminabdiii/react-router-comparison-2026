@@ -24,7 +24,9 @@ const router = createRouter({
   defaultPreload: "intent",
   // Route preloads run their loaders; Query decides whether cached data is fresh.
   defaultPreloadStaleTime: 0,
-  defaultPendingComponent: () => <p role="status">Loading products…</p>,
+  defaultPendingComponent: () => (
+    <p role="status">Loading dashboard…</p>
+  ),
   defaultErrorComponent: ({ error }) => <Failure error={error} />,
   context: { queryClient },
 });

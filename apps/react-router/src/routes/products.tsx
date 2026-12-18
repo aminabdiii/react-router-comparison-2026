@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router";
+import { useQuery } from "@tanstack/react-query";
 
 import {
   readSearch,
@@ -12,24 +13,22 @@ import { ProductDetailsLink } from "@/features/products/ProductDetailsLink";
 
 import type { Route } from "./+types/products";
 
-export async function clientLoader({
-  request,
-}: Route.ClientLoaderArgs) {
+export function clientLoader({ request }: Route.ClientLoaderArgs) {
   const search = readSearch(new URL(request.url).searchParams);
 
-  return queryClient.fetchQuery(productsQuery(search));
+  void queryClient.prefetchQuery(productsQuery(search));
 }
 
-export default function ProductsPage({
-  loaderData,
-}: Route.ComponentProps) {
+export default function ProductsPage() {
   const [params, setSearchParams] = useSearchParams();
   const search = readSearch(params);
+  const query = useQuery(productsQuery(search));
 
   return (
     <ProductList
       search={search}
-      data={loaderData}
+      query={query}
+      router="react-router"
       onSearchChange={(next) => setSearchParams(writeSearch(next))}
       renderProductLink={(product) => (
         <ProductDetailsLink productId={product.id} />

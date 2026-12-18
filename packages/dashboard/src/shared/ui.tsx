@@ -4,12 +4,10 @@ export function Shell({
   name,
   links,
   children,
-  pending,
 }: {
   name: string;
   links: ReactNode;
   children: ReactNode;
-  pending: boolean;
 }) {
   return (
     <div className="shell">
@@ -19,14 +17,6 @@ export function Shell({
         </b>
         <nav>{links}</nav>
       </header>
-      {pending && (
-        <div
-          className="progress"
-          role="status"
-        >
-          Loading…
-        </div>
-      )}
       <main>{children}</main>
     </div>
   );

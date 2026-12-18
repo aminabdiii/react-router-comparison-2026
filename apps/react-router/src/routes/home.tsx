@@ -1,7 +1,9 @@
-import { href, redirect } from "react-router";
+import { redirect } from "react-router";
+
+import { productsHref } from "@/features/products/productsHref";
 
 export function clientLoader() {
-  return redirect(href("/products"));
+  return redirect(productsHref());
 }
 
 export default function Home() {

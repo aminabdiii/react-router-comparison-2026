@@ -1,4 +1,6 @@
 import "./styles.css";
+import { Failure } from "../../shared/ui";
+import { RouterComparison, type DashboardRouter } from "./comparison";
 import {
   validateSearch,
   type Product,
@@ -7,26 +9,34 @@ import {
 } from "./model";
 
 import type { ReactNode } from "react";
+import type { UseQueryResult } from "@tanstack/react-query";
 
 export function ProductList({
   search,
-  data,
-  isUpdating = false,
+  query,
+  router,
   onSearchChange,
   renderProductLink,
 }: {
   search: ProductSearch;
-  data: ProductPage | undefined;
-  isUpdating?: boolean;
+  query: UseQueryResult<ProductPage>;
+  router: DashboardRouter;
   onSearchChange: (next: ProductSearch) => void;
   renderProductLink: (product: Product) => ReactNode;
 }) {
+  const { data, error, isFetching, isPlaceholderData } = query;
+  const isUpdating = data !== undefined && isFetching;
+
   return (
     <>
       <div className="eyebrow">PRODUCT MANAGEMENT</div>
       <h1>Products</h1>
-      <p className="muted">Browse and manage your inventory.</p>
+      <p className="muted">
+        Browse and manage your inventory.{" "}
+        <a href="#router-comparison">Compare implementations ↓</a>
+      </p>
       <form
+        className="product-filters"
         onSubmit={(e) => {
           e.preventDefault();
           onSearchChange({
@@ -84,20 +94,26 @@ export function ProductList({
           </select>
         </label>
       </form>
-      {data ? (
+      {error ? (
+        <section
+          className="product-error"
+          role="alert"
+        >
+          <h2>Unable to load products</h2>
+          <p>{error.message}</p>
+          <p>Change your search or filters to try again.</p>
+        </section>
+      ) : data ? (
         <>
-          {isUpdating ? (
-            <p
-              className="summary"
-              role="status"
-            >
-              Updating products…
-            </p>
-          ) : (
-            <p className="summary">
-              {data.total} products · Page {search.page} of {data.pages}
-            </p>
-          )}
+          <p
+            className="summary"
+            role="status"
+            data-testid="list-status"
+          >
+            {isUpdating
+              ? "Updating products…"
+              : `${data.total} products · Page ${search.page} of ${data.pages}`}
+          </p>
           <div
             className="table"
             aria-busy={isUpdating}
@@ -125,7 +141,7 @@ export function ProductList({
           </div>
           <footer>
             <button
-              disabled={isUpdating || search.page <= 1}
+              disabled={isPlaceholderData || search.page <= 1}
               onClick={() =>
                 onSearchChange({ ...search, page: search.page - 1 })
               }
@@ -133,7 +149,7 @@ export function ProductList({
               Previous
             </button>
             <button
-              disabled={isUpdating || search.page >= data.pages}
+              disabled={isPlaceholderData || search.page >= data.pages}
               onClick={() =>
                 onSearchChange({ ...search, page: search.page + 1 })
               }
@@ -146,6 +162,7 @@ export function ProductList({
         <p
           className="summary"
           role="status"
+          data-testid="list-status"
         >
           Loading products…
         </p>
@@ -154,26 +171,46 @@ export function ProductList({
         <span>Validated URL state</span>
         <code data-testid="validated">{JSON.stringify(search)}</code>
       </aside>
+      <RouterComparison
+        router={router}
+        query={query}
+      />
     </>
   );
 }
 
 export function Detail({
-  product,
+  query,
   back,
 }: {
-  product: Product;
+  query: UseQueryResult<Product>;
   back: ReactNode;
 }) {
+  const { data: product, error } = query;
+
   return (
     <>
       {back}
-      <div className="eyebrow">PRODUCT / {product.id}</div>
-      <h1>{product.name}</h1>
-      <article>
-        <p>Category: {product.category}</p>
-        <p>Price: ${product.price}</p>
-      </article>
+      {error ? (
+        <Failure error={error} />
+      ) : product ? (
+        <>
+          <div className="eyebrow">PRODUCT / {product.id}</div>
+          <h1>{product.name}</h1>
+          <article>
+            <p>Category: {product.category}</p>
+            <p>Price: ${product.price}</p>
+          </article>
+        </>
+      ) : (
+        <p
+          className="summary"
+          role="status"
+          data-testid="detail-status"
+        >
+          Loading product…
+        </p>
+      )}
     </>
   );
 }

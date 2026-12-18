@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 
 import {
   type Product,
@@ -51,6 +51,7 @@ async function fetchProducts(
 export const productsQuery = (search: ProductSearch) =>
   queryOptions({
     queryKey: ["products", search],
+    placeholderData: keepPreviousData,
     queryFn: ({ signal }) => fetchProducts(search, signal),
   });
 

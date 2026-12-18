@@ -40,9 +40,10 @@ The API is a Vite middleware serving local fixtures. There is no backend setup, 
 ## What to explore
 
 - **Typed navigation:** compare [React Router's ProductDetailsLink](apps/react-router/src/features/products/ProductDetailsLink.tsx) with [TanStack's ProductDetailsLink](apps/tanstack/src/features/products/ProductDetailsLink.tsx). React Router Framework Mode checks generated paths through `href()`. TanStack checks registered route destinations directly in `Link`.
-- **URL state:** compare [the React Router products route](apps/react-router/src/routes/products.tsx) with [the TanStack products route](apps/tanstack/src/routes/products.index.tsx). Both use the same [runtime validator](packages/dashboard/src/features/products/model.ts). Try `/products?page=-2&category=bad&sort=nope` to see the defaults, then change filters, refresh, and use browser history. TanStack Query keeps previous list results visible during URL changes.
+- **URL state:** compare [the React Router products route](apps/react-router/src/routes/products.tsx) with [the TanStack products route](apps/tanstack/src/routes/products.index.tsx). Both use the same [runtime validator](packages/dashboard/src/features/products/model.ts). Try `/products?page=-2&category=bad&sort=nope` to see the defaults, then change filters, refresh, and use browser history. Both apps use the same Query options to retain previous list results during URL changes.
 - **Preloading:** open the browser's Network panel and hover over the first product. Click it after its response finishes, then go back. Both apps use a [60-second Query stale time](packages/dashboard/src/shared/query-client.ts).
 - **Auth and errors:** open `/admin`, sign in and out, or visit `/products/999` and `/products?q=fail`.
+- **In-dashboard comparison:** the product list displays the live Query state and compares each router’s native loading, search, typed navigation, and preloading APIs. Follow the source links to inspect actual implementation files.
 
 ## Project structure
 
@@ -90,6 +91,6 @@ PAGES_URL=https://aminabdiii.github.io/react-router-comparison-2026 npm test
 
 ## Results and scope
 
-In the tested hover → click → back flow, each app made one list request, one detail request on hover, and no additional product API requests on click or back. The apps used identical cache settings and fixtures.
+Both dashboards commit filter changes while the previous results remain visible, use the same inline pending state, and keep the header visible during cold detail loading. In the tested hover → click → back flow, each app made one list request, one detail request on hover, and no additional product API requests on click or back. The apps used identical cache settings and fixtures.
 
 My preference for a new TypeScript-heavy SPA with complex URL state is TanStack Router. React Router remains a strong choice, including projects using Framework Mode for SSR, actions and forms. This experiment evaluates routing ergonomics, type safety, URL state, and preloading under a controlled scenario. General performance rankings would require different measurements.

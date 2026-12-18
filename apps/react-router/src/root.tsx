@@ -5,29 +5,27 @@ import {
   Scripts,
   Link,
   href,
-  useNavigation,
   useRouteError,
 } from "react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 import { queryClient } from "@comparison/dashboard/query-client";
 import { Shell, Failure } from "@comparison/dashboard/ui";
+
+import { productsHref } from "@/features/products/productsHref";
 import "@comparison/dashboard/styles.css";
 
 export default function App() {
-  const navigation = useNavigation();
-
   return (
     <QueryClientProvider client={queryClient}>
       <Shell
         name="React Router"
         links={
           <>
-            <Link to={href("/products")}>Products</Link>
+            <Link to={productsHref()}>Products</Link>
             <Link to={href("/admin")}>Admin</Link>
           </>
         }
-        pending={navigation.state !== "idle"}
       >
         <Outlet />
       </Shell>
@@ -59,7 +57,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export function HydrateFallback() {
-  return <p role="status">Loading products…</p>;
+  return <p role="status">Loading dashboard…</p>;
 }
 
 export function ErrorBoundary() {
@@ -67,7 +65,7 @@ export function ErrorBoundary() {
     <main>
       <Failure
         error={useRouteError()}
-        back={<Link to={href("/products")}>Products</Link>}
+        back={<Link to={productsHref()}>Products</Link>}
       />
     </main>
   );

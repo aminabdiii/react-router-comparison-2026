@@ -44,7 +44,9 @@ References: [React Router useSearchParams](https://reactrouter.com/api/hooks/use
 
 ## Loaders, preloading and cache
 
-Both apps call Query's `fetchQuery` from their detail route loaders. For the product list, React Router awaits data and keeps the previous route visible during navigation. TanStack starts a non-blocking Query prefetch from its list loader and reads the data with `useQuery` and `keepPreviousData`, keeping the form and previous results visible with an inline pending indicator. React Router's component sets `prefetch="intent"` and explicitly prefetches the product query on hover and focus. TanStack uses router-level intent preloading and `defaultPreloadStaleTime: 0`, allowing the router to invoke the loader and Query to decide freshness.
+Both list and detail route loaders start Query's `prefetchQuery` without blocking the route. Each component observes the corresponding query with `useQuery`. The shared list query uses `keepPreviousData` while search values change, and the shared product UI keeps the form and previous results visible with an inline pending indicator. A cold product detail receives its own placeholder within the existing page shell. Both dashboards can recover from a failed list query by changing the filters. React Router's component sets `prefetch="intent"` and explicitly prefetches the product query on hover and focus. TanStack uses router-level intent preloading and `defaultPreloadStaleTime: 0`, allowing the router to invoke the loader and Query to decide freshness.
+
+The shared in-dashboard comparison displays real Query state and links to each native implementation. Loading and the controlled cache/request scenario are equal. TanStack Router has an ergonomic advantage for this dashboard's typed search and navigation integration; the Framework Mode `href()` helper still provides generated path checking.
 
 The shared fixture API responds after 280 ms and sends `Cache-Control: no-store`. The shared Query client uses a 60-second `staleTime`, disables retries and disables refetch on window focus. Each browser test starts in a separate context and uses production previews. The test waits for the hover-triggered detail response, clicks, navigates back, and checks the requested API paths.
 
@@ -75,4 +77,4 @@ Learn more: [React Router modes](https://reactrouter.com/start/modes), [TanStack
 
 ## Verification
 
-The shared Playwright suite contains three scenarios per router: URL validation, browser history and retained UI during a slow filter request, request preloading and caching, and auth redirects with pending/error states. All six scenarios passed against production builds.
+The shared Playwright suite contains five scenarios per router: URL validation and retained UI during slow filters; request preloading and caching; auth, pending and error behavior; initial and cold-detail loading plus the responsive comparison; and rapid URL changes. The test holds requests beyond the default pending threshold and checks committed URL values, retained DOM nodes and actual Query state. All ten scenarios passed against production builds.

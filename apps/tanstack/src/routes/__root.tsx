@@ -2,7 +2,6 @@ import {
   createRootRouteWithContext,
   Link,
   Outlet,
-  useRouterState,
 } from "@tanstack/react-router";
 
 import { defaultProductSearch } from "@comparison/dashboard/products/model";
@@ -15,10 +14,6 @@ export const Route = createRootRouteWithContext<{
 }>()({ component: RootLayout });
 
 function RootLayout() {
-  const pending = useRouterState({
-    select: (state) => state.isLoading,
-  });
-
   return (
     <Shell
       name="TanStack Router"
@@ -33,7 +28,6 @@ function RootLayout() {
           <Link to="/admin">Admin</Link>
         </>
       }
-      pending={pending}
     >
       <Outlet />
     </Shell>
