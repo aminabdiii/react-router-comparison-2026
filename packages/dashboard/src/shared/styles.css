@@ -1,0 +1,85 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #181b16;
+  background: #f6f6ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  max-width: 1024px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  border-bottom: 1px solid #d4d8ca;
+}
+
+header span,
+.muted {
+  color: #5b6256;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+a {
+  color: #365b16;
+}
+
+main {
+  padding: 48px 32px;
+}
+
+.eyebrow {
+  letter-spacing: 0.1em;
+  font: 13px monospace;
+  color: #365b16;
+  margin: 24px 0 12px;
+}
+
+h1 {
+  font-size: 48px;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid #d4d8ca;
+  background: white;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: #365b16;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.progress {
+  background: #e2e8d7;
+  padding: 8px 32px;
+  color: #365b16;
+}

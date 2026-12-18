@@ -1,0 +1,8 @@
+**/node_modules
+**/.react-router
+**/routeTree.gen.ts
+**/dist
+**/build
+evidence/
+test-results/
+playwright-report/

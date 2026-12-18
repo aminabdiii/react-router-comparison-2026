@@ -1,0 +1,23 @@
+{
+  "name": "react-router-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev --port 4173",
+    "check": "react-router typegen && tsc --noEmit",
+    "build": "react-router build",
+    "preview": "vite preview --outDir build/client --port 4173"
+  },
+  "dependencies": {
+    "react-router": "8.5.5",
+    "@react-router/node": "8.5.5",
+    "isbot": "5.2.6",
+    "@comparison/dashboard": "0.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@tanstack/react-query": "5.108.8"
+  },
+  "devDependencies": {
+    "@react-router/dev": "8.5.5"
+  }
+}

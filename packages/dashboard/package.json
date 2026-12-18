@@ -1,0 +1,26 @@
+{
+  "name": "@comparison/dashboard",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./products/model": "./src/features/products/model.ts",
+    "./products/queries": "./src/features/products/queries.ts",
+    "./products/components": "./src/features/products/components.tsx",
+    "./products/fixture-api": "./src/features/products/fixture-api.ts",
+    "./auth/session": "./src/features/auth/session.ts",
+    "./auth/components": "./src/features/auth/components.tsx",
+    "./ui": "./src/shared/ui.tsx",
+    "./query-client": "./src/shared/query-client.ts",
+    "./styles.css": "./src/shared/styles.css"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.8"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  }
+}
