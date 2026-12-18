@@ -11,11 +11,13 @@ import type { ReactNode } from "react";
 export function ProductList({
   search,
   data,
+  isUpdating = false,
   onSearchChange,
   renderProductLink,
 }: {
   search: ProductSearch;
-  data: ProductPage;
+  data: ProductPage | undefined;
+  isUpdating?: boolean;
   onSearchChange: (next: ProductSearch) => void;
   renderProductLink: (product: Product) => ReactNode;
 }) {
@@ -25,7 +27,6 @@ export function ProductList({
       <h1>Products</h1>
       <p className="muted">Browse and manage your inventory.</p>
       <form
-        key={search.q}
         onSubmit={(e) => {
           e.preventDefault();
           onSearchChange({
@@ -38,6 +39,7 @@ export function ProductList({
         <label>
           Search
           <input
+            key={search.q}
             name="q"
             defaultValue={search.q}
             placeholder="Search products"
@@ -82,49 +84,72 @@ export function ProductList({
           </select>
         </label>
       </form>
-      <p className="summary">
-        {data.total} products · Page {search.page} of {data.pages}
-      </p>
-      <div className="table">
-        <div className="row heading">
-          <span>Product</span>
-          <span>Category</span>
-          <span>Price</span>
-          <span></span>
-        </div>
-        {data.items.map((product) => (
+      {data ? (
+        <>
+          {isUpdating ? (
+            <p
+              className="summary"
+              role="status"
+            >
+              Updating products…
+            </p>
+          ) : (
+            <p className="summary">
+              {data.total} products · Page {search.page} of {data.pages}
+            </p>
+          )}
           <div
-            className="row"
-            key={product.id}
+            className="table"
+            aria-busy={isUpdating}
           >
-            <strong>{product.name}</strong>
-            <span>{product.category}</span>
-            <span>${product.price}</span>
-            {renderProductLink(product)}
+            <div className="row heading">
+              <span>Product</span>
+              <span>Category</span>
+              <span>Price</span>
+              <span></span>
+            </div>
+            {data.items.map((product) => (
+              <div
+                className="row"
+                key={product.id}
+              >
+                <strong>{product.name}</strong>
+                <span>{product.category}</span>
+                <span>${product.price}</span>
+                {renderProductLink(product)}
+              </div>
+            ))}
+            {!data.items.length && (
+              <p className="empty">No products on this page.</p>
+            )}
           </div>
-        ))}
-        {!data.items.length && (
-          <p className="empty">No products on this page.</p>
-        )}
-      </div>
-      <footer>
-        <button
-          disabled={search.page <= 1}
-          onClick={() =>
-            onSearchChange({ ...search, page: search.page - 1 })
-          }
+          <footer>
+            <button
+              disabled={isUpdating || search.page <= 1}
+              onClick={() =>
+                onSearchChange({ ...search, page: search.page - 1 })
+              }
+            >
+              Previous
+            </button>
+            <button
+              disabled={isUpdating || search.page >= data.pages}
+              onClick={() =>
+                onSearchChange({ ...search, page: search.page + 1 })
+              }
+            >
+              Next
+            </button>
+          </footer>
+        </>
+      ) : (
+        <p
+          className="summary"
+          role="status"
         >
-          Previous
-        </button>
-        <button
-          disabled={search.page >= data.pages}
-          onClick={() =>
-            onSearchChange({ ...search, page: search.page + 1 })
-          }
-        >
-          Next
-        </button>
-      </footer>
+          Loading products…
+        </p>
+      )}
       <aside>
         <span>Validated URL state</span>
         <code data-testid="validated">{JSON.stringify(search)}</code>

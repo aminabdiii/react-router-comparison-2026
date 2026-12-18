@@ -26,6 +26,7 @@ for (const [router, port] of [
         sort: "name",
         page: 1,
       });
+      await expect(page.getByText("Atlas Keyboard")).toBeVisible();
       await page.screenshot({
         path: "evidence/" + router + "-invalid-url.png",
         fullPage: true,
@@ -33,9 +34,25 @@ for (const [router, port] of [
       await page.locator("aside").screenshot({
         path: "evidence/" + router + "-validated-state.png",
       });
-      await page
-        .getByRole("combobox", { name: "Category" })
-        .selectOption("software");
+      const filters = page.getByRole("combobox", { name: "Category" });
+      const filterElement = await filters.elementHandle();
+      // A slow filter request must not replace the mounted dashboard.
+      await page.route(
+        /\/api\/products(?:\.json)?\?/,
+        async (route) => {
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+          await route.continue();
+        },
+        { times: 1 },
+      );
+      await filters.selectOption("software");
+      await expect(page.getByRole("status").first()).toBeVisible();
+      await page.waitForTimeout(1100);
+      await expect(filters).toBeVisible();
+      await expect(page.getByText("Atlas Keyboard")).toBeVisible();
+      expect(
+        await filterElement?.evaluate((element) => element.isConnected),
+      ).toBe(true);
       await expect(
         page.getByText("5 products · Page 1 of 2"),
       ).toBeVisible();
