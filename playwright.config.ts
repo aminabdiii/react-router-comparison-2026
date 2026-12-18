@@ -1,7 +1,12 @@
 import { defineConfig } from "@playwright/test";
+
+const publishedDemo = Boolean(process.env.PAGES_URL);
+
 export default defineConfig({
   testDir: "./tests",
   workers: 1,
+  timeout: publishedDemo ? 120_000 : 30_000,
+  expect: { timeout: publishedDemo ? 20_000 : 5_000 },
   reporter: [
     ["list"],
     ["json", { outputFile: "evidence/playwright.json" }],
@@ -11,7 +16,7 @@ export default defineConfig({
     headless: true,
     viewport: { width: 1100, height: 820 },
   },
-  webServer: process.env.PAGES_URL
+  webServer: publishedDemo
     ? undefined
     : [
         {
